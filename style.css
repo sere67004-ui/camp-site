@@ -1,0 +1,200 @@
+/* Базовые настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Comfortaa', cursive; 
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    overflow-x: hidden;
+    /* Вернули обычный курсор */
+    cursor: auto; 
+}
+
+/* --- БАБОЧКИ --- */
+.butterflies-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: -1; overflow: hidden;
+}
+.butterfly {
+    position: absolute; font-size: 2.5rem; opacity: 0.8;
+    animation: flap-wings 0.6s ease-in-out infinite alternate;
+}
+@keyframes flap-wings {
+    0% { transform: scaleX(1); } 100% { transform: scaleX(0.6); }
+}
+
+/* --- ШАПКА --- */
+header {
+    background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1); position: sticky;
+    top: 0; z-index: 100; border-bottom: 4px dashed #ffb703;
+}
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 5%; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; gap: 10px;
+}
+.logo {
+    font-family: 'Fredoka One', cursive; font-size: 1.8rem;
+    color: #ff7b00; text-shadow: 2px 2px 0px #fff;
+}
+.nav-links { list-style: none; display: flex; gap: 10px; flex-wrap: wrap; }
+.nav-links a {
+    text-decoration: none; color: #333; font-weight: 700; font-size: 0.95rem;
+    background: #fff; padding: 8px 15px; border-radius: 30px;
+    border: 3px solid #00b4d8; box-shadow: 0 4px 0 #00b4d8;
+    transition: all 0.2s; display: inline-block;
+}
+.nav-links a:hover {
+    background: #00b4d8; color: #fff; transform: translateY(4px); box-shadow: 0 0 0 #00b4d8;
+}
+
+/* --- ГЛАВНЫЙ ЭКРАН --- */
+.hero {
+    text-align: center; padding: 4rem 20px;
+    background: linear-gradient(180deg, #ffe259 0%, #ffa751 100%);
+    border-bottom-left-radius: 50px; border-bottom-right-radius: 50px;
+    margin-bottom: 40px; position: relative;
+}
+
+.bouncy-title {
+    font-family: 'Fredoka One', cursive; font-size: 3.5rem; color: #fff;
+    text-shadow: 3px 3px 0px #ff7b00, 6px 6px 0px rgba(0,0,0,0.1); margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+.bouncy-title span { display: inline-block; animation: bounce-letter 1.5s ease infinite; }
+.bouncy-title span:nth-child(1) { animation-delay: 0.0s; } .bouncy-title span:nth-child(2) { animation-delay: 0.1s; }
+.bouncy-title span:nth-child(3) { animation-delay: 0.2s; } .bouncy-title span:nth-child(4) { animation-delay: 0.3s; }
+.bouncy-title span:nth-child(5) { animation-delay: 0.4s; } .bouncy-title span:nth-child(6) { animation-delay: 0.5s; }
+.bouncy-title span:nth-child(7) { animation-delay: 0.6s; } .bouncy-title span:nth-child(8) { animation-delay: 0.7s; }
+.bouncy-title span:nth-child(9) { animation-delay: 0.8s; } .bouncy-title span:nth-child(10) { animation-delay: 0.9s; }
+.bouncy-title span:nth-child(11) { animation-delay: 1.0s; } .bouncy-title span:nth-child(12) { animation-delay: 1.1s; }
+.bouncy-title span:nth-child(13) { animation-delay: 1.2s; } .bouncy-title span:nth-child(14) { animation-delay: 1.3s; }
+.bouncy-title span:nth-child(15) { animation-delay: 1.4s; } .bouncy-title span:nth-child(16) { animation-delay: 1.5s; }
+.bouncy-title span:nth-child(17) { animation-delay: 1.6s; } .bouncy-title span:nth-child(18) { animation-delay: 1.7s; }
+.bouncy-title span:nth-child(19) { animation-delay: 1.8s; } .bouncy-title span:nth-child(20) { animation-delay: 1.9s; }
+.bouncy-title span:nth-child(21) { animation-delay: 2.0s; } .bouncy-title span:nth-child(22) { animation-delay: 2.1s; }
+.bouncy-title span:nth-child(23) { animation-delay: 2.2s; } .bouncy-title span:nth-child(24) { animation-delay: 2.3s; }
+
+@keyframes bounce-letter { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+.hero p { font-size: 1.4rem; font-weight: 700; color: #6b4c1d; }
+.characters { display: flex; justify-content: center; align-items: center; gap: 40px; font-size: 5rem; margin: 2rem 0; }
+.sun { animation: spin-sun 5s linear infinite; }
+@keyframes spin-sun { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.2); } 100% { transform: rotate(360deg) scale(1); } }
+
+.tiger { animation: jump-tiger 1s ease-in-out infinite; }
+@keyframes jump-tiger { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-30px) scaleY(1.1); } }
+
+.bear { animation: walk-bear 2.5s ease-in-out infinite; }
+@keyframes walk-bear { 0%, 100% { transform: rotate(-10deg) translateY(0); } 50% { transform: rotate(10deg) translateY(-10px); } }
+
+.hero-img {
+    max-width: 100%; height: auto; border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2); max-height: 500px;
+    object-fit: cover; border: 8px solid #fff; transform: rotate(-2deg); transition: transform 0.3s;
+}
+.hero-img:hover { transform: rotate(0deg) scale(1.02); }
+
+/* --- СЕКЦИИ --- */
+section { padding: 4rem 20px; max-width: 1000px; margin: 0 auto; }
+h2 {
+    font-family: 'Fredoka One', cursive; text-align: center; margin-bottom: 2.5rem;
+    color: #ff7b00; font-size: 2.5rem; text-shadow: 2px 2px 0 #fff;
+}
+
+.about {
+    background: #fff; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 3rem; margin-top: -30px; position: relative; z-index: 10;
+    border: 4px solid #b5e48c;
+}
+.about p { font-size: 1.15rem; text-align: justify; color: #444; line-height: 1.8; font-weight: 600; }
+
+/* --- КАРТОЧКИ --- */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.card {
+    background: #fff; border-radius: 20px; padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08); border: 3px solid #e0e0e0;
+    transition: transform 0.3s, border-color 0.3s; text-align: center;
+}
+.card:hover { transform: translateY(-10px); border-color: #ffb703; }
+.card h3 { font-family: 'Fredoka One', cursive; color: #00b4d8; font-size: 1.5rem; margin-bottom: 10px; }
+.card p { color: #555; margin-bottom: 10px; }
+
+/* --- ВОЖАТЫЕ (ФОТО) --- */
+.team-card { border-color: #ffb703; }
+.teacher-photo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    border: 4px solid #00b4d8;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* --- ОТЗЫВЫ --- */
+.review-card { font-style: italic; background: #fff9e6; }
+.review-card .author { font-weight: 700; color: #ff7b00; margin-top: 15px; }
+
+/* --- ГАЛЕРЕЯ --- */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.gallery-grid img {
+    width: 100%; height: 250px; object-fit: cover; border-radius: 20px;
+    border: 5px solid #fff; transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.gallery-grid img:nth-child(even) { transform: rotate(3deg); }
+.gallery-grid img:nth-child(odd) { transform: rotate(-3deg); }
+.gallery-grid img:hover { transform: scale(1.1) rotate(0deg); box-shadow: 0 15px 30px rgba(0,0,0,0.2); z-index: 2; position: relative; }
+
+/* --- ФОРМА --- */
+.contact-section {
+    background: #fff; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 3rem; margin-bottom: 50px; border: 4px solid #ffb703;
+}
+form { max-width: 500px; margin: 0 auto; }
+.form-group { margin-bottom: 1.5rem; }
+label { display: block; margin-bottom: 0.5rem; font-weight: 700; color: #333; }
+input, textarea {
+    width: 100%; padding: 12px 15px; border: 3px solid #e0e0e0; border-radius: 15px;
+    font-family: 'Comfortaa', cursive; font-size: 1rem; transition: border-color 0.3s, box-shadow 0.3s;
+}
+input:focus, textarea:focus { outline: none; border-color: #00b4d8; box-shadow: 0 0 10px rgba(0, 180, 216, 0.3); }
+button {
+    display: block; width: 100%; padding: 15px; background: #ff7b00; color: white;
+    border: none; border-radius: 20px; font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 6px 0 #c25e00;
+}
+button:hover { transform: translateY(2px); box-shadow: 0 4px 0 #c25e00; }
+button:active { transform: translateY(6px); box-shadow: 0 0px 0 #c25e00; }
+
+/* --- ФУТЕР --- */
+footer {
+    background-color: #1a1a1a; color: #fff; text-align: center; padding: 3rem 20px;
+    border-top-left-radius: 50px; border-top-right-radius: 50px;
+}
+footer a { color: #ffb703; text-decoration: none; font-weight: 700; }
+footer a:hover { color: #ff7b00; }
+.social-links { margin-top: 1.5rem; display: flex; justify-content: center; gap: 15px; }
+.social-links a {
+    display: inline-block; padding: 10px 25px; background: #333; border-radius: 30px;
+    color: #fff; transition: background 0.3s, transform 0.3s;
+}
+.social-links a:hover { background: #ff7b00; transform: scale(1.1); }
+
+/* --- АДАПТИВНОСТЬ --- */
+@media (max-width: 768px) {
+    .navbar { flex-direction: column; gap: 15px; }
+    .nav-links { flex-wrap: wrap; justify-content: center; }
+    .bouncy-title { font-size: 2.2rem; }
+    .characters { font-size: 3.5rem; gap: 20px; }
+    .about, .contact-section { padding: 2rem 1.5rem; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-grid img { transform: rotate(0deg) !important; } 
+}
